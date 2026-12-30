@@ -1,0 +1,11 @@
+MehndiKit 1.0.0 — file manifest
+index.html              the whole app (single file)
+mehndikit-hero.webp     hero photograph (AI-generated)
+mehndikit-flatlay.webp  flat-lay photograph (AI-generated)
+qa-test.js              jsdom QA suite (67 assertions)
+favicon.svg             mandala icon
+404.html                not-found page
+README.md               overview + hand-checked example
+CHANGELOG.md CONTRIBUTING.md FAQ.md GLOSSARY.md PRIVACY.md ROADMAP.md
+SECURITY.md TROUBLESHOOTING.md MOTIFS.md AFTERCARE.md PASTE.md TIMING.md
+SAFETY.md ACCESSIBILITY.md LICENSE robots.txt sitemap.xml .nojekyll
