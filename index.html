@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MehndiKit — Designs, Cones &amp; Stain Timing, Planned Beautifully</title>
+<meta name="description" content="Pick a mehndi design, work out exactly how many henna cones and how much paste you need, time the stain so it peaks on the day, and keep aftercare on track. Free, no signup, works offline after first load.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650;9..144,800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ivory:#faf3e7;--paper:#fffaf1;--ink:#2b1a12;--muted:#7a5c4a;--henna:#7a3b1e;--terra:#c05a2e;--gold:#c9973f;--marigold:#e8a33d;--line:#e7d6bf;--deep:#33190d;--ok:#5d7a2e;--bad:#a83a2a;--r:18px;--shadow:0 18px 44px rgba(84,42,16,.14)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:var(--ivory);color:var(--ink);line-height:1.55;overflow-x:hidden}
+h1,h2,h3,.serif{font-family:Fraunces,Georgia,serif;line-height:1.08}
+img{max-width:100%;display:block}
+button{font:inherit;cursor:pointer}
+input,select{font:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.eyebrow{letter-spacing:.18em;text-transform:uppercase;font-size:.72rem;font-weight:800;color:var(--terra)}
+.helper{color:var(--muted);font-size:.94rem}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+.btn{background:var(--henna);color:#fff7ea;border:0;border-radius:999px;padding:12px 22px;font-weight:700;transition:transform .18s,background .18s}
+.btn:hover{background:var(--terra);transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--henna);border:1.5px solid var(--henna)}
+.btn.ghost:hover{background:#f3e3cb}
+.chip{border:1.5px solid var(--line);background:var(--paper);border-radius:999px;padding:8px 16px;font-weight:600;color:var(--muted);transition:all .18s}
+.chip:hover{border-color:var(--gold)}
+.chip.on{background:var(--henna);border-color:var(--henna);color:#fff7ea}
+section{padding:56px 0 8px}
+.sec-head{max-width:680px;margin-bottom:26px}
+.sec-head h2{font-size:clamp(1.7rem,4vw,2.5rem);margin:8px 0 10px}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+/* intro */
+#intro{position:fixed;inset:0;z-index:90;background:radial-gradient(900px 600px at 50% 38%,#5a2c14,var(--deep) 70%);color:#fbeed6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;transition:opacity .55s,visibility .55s;cursor:pointer;padding:20px}
+#intro.gone{opacity:0;visibility:hidden;pointer-events:none}
+#intro .mandala{width:150px;height:150px;animation:spin 26s linear infinite}
+#intro .mandala circle,#intro .mandala path{fill:none;stroke:var(--marigold);stroke-width:1.6;stroke-dasharray:6 7;opacity:.9}
+#intro .mandala .solid{stroke-dasharray:none;stroke:var(--gold)}
+@keyframes spin{to{transform:rotate(360deg)}}
+#introTitle{font-size:clamp(2.6rem,9vw,4.6rem);font-weight:800}
+#introTitle span{display:inline-block;opacity:0;transform:translateY(24px);animation:rise .7s forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+#intro p{color:#e9cfa8;letter-spacing:.14em;text-transform:uppercase;font-size:.78rem;font-weight:700}
+#introBar{width:min(300px,70vw);height:4px;background:rgba(251,238,214,.22);border-radius:99px;overflow:hidden}
+#introFill{height:100%;width:0;background:linear-gradient(90deg,var(--marigold),var(--terra));border-radius:99px}
+#intro small{color:#caa77e}
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(250,243,231,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:18px;padding:13px 0}
+.logo{display:flex;align-items:center;gap:10px;font-family:Fraunces,serif;font-weight:800;font-size:1.35rem;color:var(--ink);text-decoration:none}
+.logo svg{width:34px;height:34px}
+.nav nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+.nav nav a{color:var(--muted);text-decoration:none;font-weight:600;font-size:.92rem;padding:8px 12px;border-radius:999px}
+.nav nav a:hover{background:#f3e3cb;color:var(--henna)}
+/* hero */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:38px;align-items:center;padding:52px 0 20px}
+.hero h1{font-size:clamp(2.4rem,6vw,4.1rem);font-weight:800;margin:12px 0 16px}
+.hero h1 em{color:var(--terra);font-style:normal}
+.hero .lede{font-size:1.08rem;color:var(--muted);max-width:520px}
+.hero-cta{display:flex;gap:12px;margin:26px 0 30px;flex-wrap:wrap}
+.stats{display:flex;gap:26px;flex-wrap:wrap}
+.stat b{font-family:Fraunces,serif;font-size:1.7rem;display:block;color:var(--henna)}
+.stat span{font-size:.8rem;color:var(--muted);font-weight:600;letter-spacing:.04em}
+.hero-photo{position:relative;border-radius:26px;overflow:hidden;box-shadow:var(--shadow);aspect-ratio:4/5}
+.hero-photo img{width:100%;height:100%;object-fit:cover;animation:kenburns 22s ease-in-out infinite alternate}
+@keyframes kenburns{from{transform:scale(1) translateY(0)}to{transform:scale(1.12) translateY(-2.5%)}}
+.hero-badge{position:absolute;left:16px;bottom:16px;background:rgba(51,25,13,.82);color:#fbeed6;border-radius:14px;padding:12px 16px;backdrop-filter:blur(6px)}
+.hero-badge b{font-family:Fraunces,serif;font-size:1.05rem;display:block}
+.hero-badge span{font-size:.82rem;color:#e9cfa8}
+/* finder */
+.finder{padding:30px;display:grid;grid-template-columns:1fr 1fr auto;gap:24px;align-items:end}
+.finder h3{font-size:1.3rem;margin-bottom:6px}
+.q label{display:block;font-weight:700;font-size:.86rem;letter-spacing:.05em;text-transform:uppercase;color:var(--terra);margin-bottom:10px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+#finderOut{grid-column:1/-1;background:#f6e8d2;border:1px dashed var(--gold);border-radius:14px;padding:16px 18px;display:none}
+#finderOut.show{display:block}
+/* calculator */
+.calc{display:grid;grid-template-columns:1.15fr .85fr;gap:26px;align-items:start}
+.calc-form{padding:30px}
+.field{margin-bottom:20px}
+.field label{display:flex;justify-content:space-between;font-weight:700;margin-bottom:8px}
+.field label output{color:var(--terra);font-family:Fraunces,serif}
+.field .hint{font-size:.85rem;color:var(--muted);margin-top:6px}
+input[type=range]{width:100%;accent-color:var(--terra);height:28px}
+select,input[type=date],input[type=text],input[type=number]{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+.switch{display:flex;align-items:center;gap:12px;font-weight:600;cursor:pointer}
+.switch input{width:20px;height:20px;accent-color:var(--terra)}
+.zone-card{padding:26px;text-align:center;position:sticky;top:92px}
+.zone-card h3{font-size:1.25rem;margin-bottom:4px}
+#zoneSvg{width:190px;margin:10px auto 4px}
+#zoneSvg .zone{fill:#efe0c8;stroke:var(--gold);stroke-width:1.4;transition:fill .35s}
+#zoneSvg .zone.lit{fill:var(--terra)}
+#zoneSvg .zone.lit-soft{fill:var(--marigold)}
+#zoneCaption{font-weight:700;color:var(--henna)}
+.results{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+.result{background:#f6e8d2;border-radius:14px;padding:16px;text-align:center}
+.result b{font-family:Fraunces,serif;font-size:1.55rem;display:block;color:var(--henna)}
+.result span{font-size:.8rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+table{width:100%;border-collapse:collapse;margin-top:20px}
+th,td{padding:11px 10px;text-align:left;border-bottom:1px solid var(--line)}
+th{font-size:.78rem;letter-spacing:.07em;text-transform:uppercase;color:var(--terra)}
+td:last-child,th:last-child{text-align:right;font-weight:700}
+.verdict{margin-top:18px;border-radius:14px;padding:16px 18px;background:#eef0dd;border:1px solid #cfd3a8}
+.verdict.warn{background:#f9e7d8;border-color:#e5b98f}
+.calc-actions{display:flex;gap:12px;margin-top:20px;flex-wrap:wrap}
+/* motifs */
+.rail{display:flex;gap:16px;overflow-x:auto;padding:6px 2px 20px;scroll-snap-type:x mandatory}
+.motif{min-width:238px;max-width:238px;scroll-snap-align:start;padding:22px;display:flex;flex-direction:column;gap:8px}
+.motif .art{height:104px;border-radius:14px;background:radial-gradient(circle at 50% 42%,#f9ecd4,#efdcbc);display:flex;align-items:center;justify-content:center}
+.motif .art svg{width:82px;height:82px}
+.motif .art path,.motif .art circle{fill:none;stroke:var(--henna);stroke-width:2;stroke-linecap:round}
+.motif h3{font-size:1.18rem}
+.motif .meta{font-size:.82rem;font-weight:700;color:var(--terra);letter-spacing:.04em;text-transform:uppercase}
+.motif p{font-size:.92rem;color:var(--muted);flex:1}
+.save-btn{align-self:flex-start;border:1.5px solid var(--gold);background:transparent;color:var(--henna);border-radius:999px;padding:7px 16px;font-weight:700}
+.save-btn.on{background:var(--gold);color:#fff7ea}
+/* timeline */
+.timeline{padding:30px}
+.tl-grid{display:grid;grid-template-columns:280px 1fr;gap:30px;align-items:start}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative;margin-top:8px}
+.steps:before{content:"";position:absolute;top:17px;left:6%;right:6%;height:3px;background:repeating-linear-gradient(90deg,var(--gold) 0 8px,transparent 8px 16px)}
+.step{text-align:center;padding:0 10px;position:relative}
+.step .dot{width:36px;height:36px;margin:0 auto 12px;border-radius:50%;background:var(--paper);border:2.5px solid var(--terra);color:var(--terra);font-family:Fraunces,serif;font-weight:800;display:flex;align-items:center;justify-content:center;position:relative;z-index:1}
+.step b{display:block;font-family:Fraunces,serif;font-size:1.02rem}
+.step .when{color:var(--terra);font-weight:800;font-size:.9rem}
+.step p{font-size:.86rem;color:var(--muted);margin-top:5px}
+/* split */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+.panel{padding:28px}
+.panel h3{font-size:1.35rem;margin-bottom:6px}
+.progress{height:10px;background:#efe0c8;border-radius:99px;overflow:hidden;margin:16px 0 6px}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--marigold),var(--terra));border-radius:99px;transition:width .45s}
+.check{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.check:last-of-type{border-bottom:0}
+.check input{width:20px;height:20px;margin-top:2px;accent-color:var(--terra);flex:none}
+.check.done span{text-decoration:line-through;color:var(--muted)}
+.log-form{display:grid;grid-template-columns:1fr 110px;gap:10px;margin:16px 0 6px}
+.log-form .full{grid-column:1/-1}
+#logMsg{font-size:.9rem;color:var(--bad);min-height:1.3em;font-weight:600}
+.log-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.log-row .grow{flex:1}
+.log-row b{display:block}
+.log-row small{color:var(--muted)}
+.pill{background:#f6e8d2;color:var(--henna);border-radius:999px;padding:4px 12px;font-weight:800;font-size:.85rem;white-space:nowrap}
+.del{border:0;background:transparent;color:var(--bad);font-weight:800;font-size:1.05rem;padding:6px}
+.log-stats{display:flex;gap:22px;margin-top:16px;flex-wrap:wrap}
+.log-stats b{font-family:Fraunces,serif;font-size:1.35rem;color:var(--henna);display:block}
+.log-stats span{font-size:.78rem;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+/* quiz + guides */
+.quiz{padding:30px}
+#quizQ{font-family:Fraunces,serif;font-size:1.35rem;margin:10px 0 18px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.opt{text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:15px 17px;font-weight:600;transition:all .18s}
+.opt:hover{border-color:var(--gold)}
+.opt.right{background:#eef0dd;border-color:var(--ok)}
+.opt.wrong{background:#f9e0d8;border-color:var(--bad)}
+#quizWhy{margin-top:16px;color:var(--muted);min-height:1.4em}
+.quiz-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+details.guide{background:var(--paper);border:1px solid var(--line);border-radius:14px;margin-bottom:12px;overflow:hidden}
+details.guide summary{cursor:pointer;padding:18px 22px;font-family:Fraunces,serif;font-weight:700;font-size:1.08rem;list-style:none}
+details.guide summary::-webkit-details-marker{display:none}
+details.guide summary:after{content:"+";float:right;color:var(--terra);font-size:1.3rem}
+details.guide[open] summary:after{content:"–"}
+details.guide .body{padding:0 22px 20px;color:var(--muted)}
+.flatlay{display:grid;grid-template-columns:.9fr 1.1fr;gap:34px;align-items:center;padding:44px 0 10px}
+.flatlay .photo{border-radius:24px;overflow:hidden;box-shadow:var(--shadow);aspect-ratio:4/3}
+.flatlay .photo img{width:100%;height:100%;object-fit:cover;animation:kenburns 24s ease-in-out infinite alternate}
+footer{margin-top:70px;background:var(--deep);color:#e9cfa8;padding:44px 0}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
+footer b{font-family:Fraunces,serif;color:#fbeed6;font-size:1.2rem}
+.danger{border-color:#d99a86;color:var(--bad)}
+/* coach */
+#coach{position:fixed;inset:0;z-index:80;background:rgba(43,26,18,.55);display:none;align-items:flex-end;justify-content:center;padding:20px}
+#coach.open{display:flex}
+.coach-card{background:var(--paper);border-radius:22px;max-width:460px;width:100%;padding:30px;box-shadow:var(--shadow);animation:rise .45s}
+.coach-card h3{font-size:1.45rem;margin:8px 0}
+.coach-card p{color:var(--muted)}
+.coach-actions{display:flex;justify-content:space-between;align-items:center;margin-top:22px}
+#coachStep{font-weight:800;color:var(--terra);font-size:.85rem;letter-spacing:.06em;text-transform:uppercase}
+@media(max-width:880px){
+.hero,.calc,.split,.flatlay,.tl-grid{grid-template-columns:1fr}
+.finder{grid-template-columns:1fr}
+.steps{grid-template-columns:1fr 1fr;gap:22px}
+.steps:before{display:none}
+.results{grid-template-columns:1fr 1fr}
+.opts{grid-template-columns:1fr}
+.zone-card{position:static}
+.nav nav{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+
+<div id="intro" role="button" aria-label="Skip intro" tabindex="0">
+  <svg class="mandala" viewBox="0 0 100 100" aria-hidden="true">
+    <circle cx="50" cy="50" r="46"/><circle cx="50" cy="50" r="36" class="solid"/>
+    <circle cx="50" cy="50" r="24"/><circle cx="50" cy="50" r="12" class="solid"/>
+    <path d="M50 4v14M50 82v14M4 50h14M82 50h14M18 18l10 10M72 72l10 10M82 18L72 28M28 72L18 82"/>
+  </svg>
+  <p>Designs · Cones · Stain timing</p>
+  <h1 id="introTitle">MehndiKit</h1>
+  <div id="introBar"><div id="introFill"></div></div>
+  <small>Tap anywhere to skip</small>
+</div>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top" aria-label="MehndiKit home">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="none" stroke="#c05a2e" stroke-width="5" stroke-dasharray="8 9"/><circle cx="50" cy="50" r="27" fill="none" stroke="#c9973f" stroke-width="5"/><circle cx="50" cy="50" r="11" fill="#7a3b1e"/></svg>
+      MehndiKit
+    </a>
+    <nav aria-label="Sections">
+      <a href="#finder">Find a design</a><a href="#calculator">Cone calculator</a><a href="#motifs">Motifs</a>
+      <a href="#timeline">Stain timing</a><a href="#aftercare">Aftercare</a><a href="#quiz">Quiz</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top" class="wrap">
+  <div class="hero">
+    <div>
+      <p class="eyebrow">Wedding season · Festival ready</p>
+      <h1>Mehndi that peaks <em>on the day</em>, not after it.</h1>
+      <p class="lede">Pick a design that fits the occasion, work out exactly how many cones and how much paste to mix, and time the application so the colour is darkest when it matters. No signup — everything stays on your phone.</p>
+      <div class="hero-cta">
+        <a href="#calculator"><button class="btn" type="button">Work out my cones</button></a>
+        <a href="#timeline"><button class="btn ghost" type="button">Time my stain</button></a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>12</b><span>motifs explained</span></div>
+        <div class="stat"><b>24–48h</b><span>to darkest stain</span></div>
+        <div class="stat"><b>₹0</b><span>signup, ever</span></div>
+      </div>
+    </div>
+    <figure class="hero-photo">
+      <img src="mehndikit-hero.webp" alt="Hands with intricate henna paisley and mandala designs beside marigolds and a brass bowl of henna paste" onerror="this.style.display='none'">
+      <figcaption class="hero-badge"><b>Dark stain, happy hands</b><span>Natural henna, patient timing, gentle aftercare.</span></figcaption>
+    </figure>
+  </div>
+
+  <section id="finder" class="reveal">
+    <div class="sec-head">
+      <p class="eyebrow">Start here · 10 seconds</p>
+      <h2>Which design fits your day?</h2>
+      <p class="helper">Answer two questions. We will point you to a coverage style and set the calculator for you.</p>
+    </div>
+    <div class="card finder">
+      <div class="q">
+        <label id="occLabel">The occasion</label>
+        <div class="chips" id="occChips" role="group" aria-labelledby="occLabel">
+          <button type="button" class="chip on" data-v="guest">Wedding guest</button>
+          <button type="button" class="chip" data-v="festival">Festival</button>
+          <button type="button" class="chip" data-v="bride">Bride</button>
+          <button type="button" class="chip" data-v="minimal">Just a little</button>
+        </div>
+      </div>
+      <div class="q">
+        <label id="timeLabel">Time you can sit still</label>
+        <div class="chips" id="timeChips" role="group" aria-labelledby="timeLabel">
+          <button type="button" class="chip" data-v="15">15 minutes</button>
+          <button type="button" class="chip on" data-v="30">30 minutes</button>
+          <button type="button" class="chip" data-v="60">An hour or more</button>
+        </div>
+      </div>
+      <button type="button" class="btn" id="finderBtn">Recommend</button>
+      <div id="finderOut" role="status"></div>
+    </div>
+  </section>
+
+  <section id="calculator" class="reveal">
+    <div class="sec-head">
+      <p class="eyebrow">Cone &amp; paste calculator</p>
+      <h2>How many cones do you really need?</h2>
+      <p class="helper">One standard cone holds about 25 g of paste. We add 20% spare for refills, spills and one enthusiastic auntie. Figures are planning estimates — your artist's hand may vary.</p>
+    </div>
+    <div class="calc">
+      <div class="card calc-form">
+        <div class="field">
+          <label for="people">People getting mehndi <output id="peopleOut">8</output></label>
+          <input type="range" id="people" min="1" max="60" step="1" value="8">
+          <p class="hint">Count everyone, including the bride if she is in this batch.</p>
+        </div>
+        <div class="field">
+          <label for="coverage">Coverage style</label>
+          <select id="coverage">
+            <option value="fingertips">Fingertips &amp; dots — light and quick</option>
+            <option value="palm" selected>Palm mandala + wrist — the classic guest look</option>
+            <option value="arabic">Arabic trail — bold flowing vine</option>
+            <option value="bridal">Full bridal to the elbow — dense, both sides</option>
+          </select>
+          <p class="hint" id="coverageHint"></p>
+        </div>
+        <div class="field">
+          <label class="switch"><input type="checkbox" id="feet"> Add feet designs too</label>
+          <p class="hint">Feet take roughly one extra cone and 30 extra minutes per person.</p>
+        </div>
+        <div class="field">
+          <label for="artists">Artists applying <output id="artistsOut">2</output></label>
+          <input type="range" id="artists" min="1" max="10" step="1" value="2">
+        </div>
+        <div class="field">
+          <label for="conePrice">Price per cone (₹)</label>
+          <input type="number" id="conePrice" min="0" max="500" step="5" value="40">
+          <p class="hint">Ready cones in India commonly run ₹20–₹60. Homemade paste is usually cheaper.</p>
+        </div>
+        <div class="results">
+          <div class="result"><b id="conesOut">–</b><span>cones to buy / roll</span></div>
+          <div class="result"><b id="costOut">–</b><span>cone cost</span></div>
+          <div class="result"><b id="timeOut">–</b><span>per artist</span></div>
+        </div>
+        <table aria-label="Homemade paste shopping list">
+          <thead><tr><th>If you mix your own paste</th><th>Amount</th></tr></thead>
+          <tbody id="pasteBody"></tbody>
+        </table>
+        <div class="verdict" id="calcVerdict" role="status"></div>
+        <div class="calc-actions">
+          <button type="button" class="btn" id="copyPlan">Copy this plan</button>
+          <span class="helper" id="copyMsg" role="status"></span>
+        </div>
+      </div>
+      <aside class="card zone-card" aria-label="Coverage diagram">
+        <h3>Where the design goes</h3>
+        <p class="helper">Zones light up for the style you picked.</p>
+        <svg id="zoneSvg" viewBox="0 0 200 300" role="img" aria-label="Diagram of hand and forearm zones">
+          <rect class="zone" id="zone-forearm" x="62" y="238" width="76" height="52" rx="14"/>
+          <rect class="zone" id="zone-wrist" x="58" y="206" width="84" height="28" rx="12"/>
+          <ellipse class="zone" id="zone-palm" cx="100" cy="150" rx="52" ry="58"/>
+          <circle class="zone" id="zone-mandala" cx="100" cy="150" r="27"/>
+          <g id="zone-fingers">
+            <rect class="zone" x="44" y="52" width="17" height="58" rx="8"/>
+            <rect class="zone" x="70" y="34" width="17" height="76" rx="8"/>
+            <rect class="zone" x="96" y="28" width="17" height="82" rx="8"/>
+            <rect class="zone" x="122" y="40" width="17" height="70" rx="8"/>
+            <rect class="zone" x="146" y="118" width="17" height="52" rx="8" transform="rotate(-38 154 144)"/>
+          </g>
+          <g id="zone-tips">
+            <circle class="zone" cx="52" cy="56" r="9"/><circle class="zone" cx="78" cy="38" r="9"/>
+            <circle class="zone" cx="104" cy="32" r="9"/><circle class="zone" cx="130" cy="44" r="9"/>
+          </g>
+        </svg>
+        <p id="zoneCaption">Palm mandala + wrist</p>
+        <p class="helper" id="zoneNote">Both sides of both hands, finishing at the wrist.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section id="motifs" class="reveal">
+    <div class="sec-head">
+      <p class="eyebrow">Motif library</p>
+      <h2>Twelve motifs, and what they mean</h2>
+      <p class="helper">Swipe through, filter by style, and save the ones you love. Show your saved list to your artist.</p>
+    </div>
+    <div class="chips" id="motifFilters" role="group" aria-label="Filter motifs" style="margin-bottom:18px">
+      <button type="button" class="chip on" data-f="all">All 12</button>
+      <button type="button" class="chip" data-f="Traditional">Traditional</button>
+      <button type="button" class="chip" data-f="Arabic">Arabic</button>
+      <button type="button" class="chip" data-f="Bridal">Bridal</button>
+      <button type="button" class="chip" data-f="Modern">Modern</button>
+      <button type="button" class="chip" data-f="saved">Saved by me</button>
+    </div>
+    <div class="rail" id="motifRail"></div>
+  </section>
+
+  <section id="timeline" class="reveal">
+    <div class="sec-head">
+      <p class="eyebrow">Stain timing</p>
+      <h2>Apply two days before. Thank us later.</h2>
+      <p class="helper">Fresh henna looks orange at first. It deepens over 24–48 hours, so the prettiest colour lands on day two or three — plan backwards from your event.</p>
+    </div>
+    <div class="card timeline">
+      <div class="tl-grid">
+        <div class="field" style="margin:0">
+          <label for="eventDate">Your event date</label>
+          <input type="date" id="eventDate">
+          <p class="hint">Wedding, festival morning, photoshoot — the day you want the darkest stain.</p>
+        </div>
+        <div class="steps" id="tlSteps"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="aftercare" class="reveal">
+    <div class="sec-head">
+      <p class="eyebrow">Aftercare &amp; your log</p>
+      <h2>Keep it dark, keep a record</h2>
+      <p class="helper">Tick the aftercare steps as you do them, then log each design so next time you know what worked.</p>
+    </div>
+    <div class="split">
+      <div class="card panel">
+        <h3>Aftercare checklist</h3>
+        <p class="helper">The first 12 hours decide how dark it gets.</p>
+        <div class="progress" aria-hidden="true"><i id="careBar"></i></div>
+        <p class="helper"><b id="carePct">0%</b> done · <span id="careNote">Start with keeping the paste on.</span></p>
+        <div id="careList" style="margin-top:10px"></div>
+        <div class="calc-actions">
+          <button type="button" class="btn ghost" id="resetCare">Reset checklist</button>
+        </div>
+      </div>
+      <div class="card panel">
+        <h3>My mehndi log</h3>
+        <p class="helper">Note the design and how dark the stain got (1 = pale, 5 = deep maroon).</p>
+        <div class="log-form">
+          <input type="text" id="logName" placeholder="Design, e.g. Arabic trail, left hand" maxlength="60" aria-label="Design name">
+          <select id="logRating" aria-label="Stain darkness rating">
+            <option value="5">5 · deepest</option><option value="4" selected>4 · dark</option>
+            <option value="3">3 · medium</option><option value="2">2 · light</option><option value="1">1 · pale</option>
+          </select>
+          <button type="button" class="btn full" id="addLog">Add to log</button>
+        </div>
+        <p id="logMsg" role="status"></p>
+        <div id="logList"></div>
+        <div class="log-stats">
+          <div><b id="logCount">0</b><span>designs logged</span></div>
+          <div><b id="logAvg">–</b><span>average stain</span></div>
+          <div><b id="logBest">–</b><span>darkest yet</span></div>
+        </div>
+        <div class="calc-actions">
+          <button type="button" class="btn ghost" id="copyLog">Copy log summary</button>
+          <span class="helper" id="copyLogMsg" role="status"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="quiz" class="reveal">
+    <div class="sec-head">
+      <p class="eyebrow">Two-minute quiz</p>
+      <h2>How henna-wise are you?</h2>
+      <p class="helper">Six questions. Your best score is saved on this device.</p>
+    </div>
+    <div class="card quiz">
+      <div class="quiz-top">
+        <span class="eyebrow" id="quizStep">Question 1 of 6</span>
+        <span class="helper">Score <b id="quizScore">0</b> · Best <b id="quizBest">0</b></span>
+      </div>
+      <p id="quizQ"></p>
+      <div class="opts" id="quizOpts"></div>
+      <p id="quizWhy" role="status"></p>
+      <div class="calc-actions">
+        <button type="button" class="btn" id="quizNext" style="display:none">Next question</button>
+        <button type="button" class="btn ghost" id="quizRestart" style="display:none">Play again</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="guides" class="reveal">
+    <div class="sec-head">
+      <p class="eyebrow">Plain-language guides</p>
+      <h2>Good to know before the cone opens</h2>
+    </div>
+    <div id="guideList"></div>
+    <div class="flatlay">
+      <figure class="photo">
+        <img src="mehndikit-flatlay.webp" alt="Henna cones, a brass bowl of paste, lemon, eucalyptus oil and gold bangles on ivory linen" loading="lazy" onerror="this.style.display='none'">
+      </figure>
+      <div>
+        <p class="eyebrow">Your data</p>
+        <h2 class="serif" style="font-size:2rem;margin:8px 0 10px">Everything stays on your device.</h2>
+        <p class="helper">Saved motifs, checklist ticks, your log and quiz best live in this browser's local storage. Nothing is uploaded, there is no account, and the app keeps working offline after the first load.</p>
+        <div class="calc-actions">
+          <button type="button" class="btn ghost danger" id="eraseAll">Erase everything</button>
+          <span class="helper" id="eraseMsg" role="status"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b>MehndiKit</b><br><span>Designs, cones &amp; stain timing — planned beautifully.</span></div>
+    <span>Natural henna only. If a cone promises jet-black in 10 minutes, walk away.</span>
+  </div>
+</footer>
+
+<div id="coach" role="dialog" aria-modal="true" aria-labelledby="coachTitle">
+  <div class="coach-card">
+    <span id="coachStep">Step 1 of 3</span>
+    <h3 id="coachTitle"></h3>
+    <p id="coachBody"></p>
+    <div class="coach-actions">
+      <button type="button" class="btn ghost" id="coachSkip">Skip tour</button>
+      <button type="button" class="btn" id="coachNext">Next</button>
+    </div>
+  </div>
+</div>
+
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const KEY='mehndikit_v1';
+const CARE=['Keep the paste on for 6–8 hours (overnight is best)','Dab lemon-sugar sealant once the paste is dry to touch','Keep hands warm — clove smoke or a warm room helps','Scrape the paste off, do not wash it off','No water on the design for 12 hours after removal','Rub a little coconut or mustard oil over the stain','Avoid soap, scrubbing and swimming for 24 hours','Expect orange first — the deep colour arrives in 24–48 hours'];
+let state;
+try{state=JSON.parse(localStorage.getItem(KEY))||null}catch(e){state=null}
+if(!state||typeof state!=='object'){
+  state={seenIntro:false,onboarded:false,saved:[],care:CARE.map(()=>false),
+    log:[{name:'Palm mandala, both hands (sample)',rating:5},{name:'Arabic trail, left hand (sample)',rating:4}],
+    best:0,samples:true};
+}
+if(!Array.isArray(state.care)||state.care.length!==CARE.length)state.care=CARE.map(()=>false);
+if(!Array.isArray(state.saved))state.saved=[];
+if(!Array.isArray(state.log))state.log=[];
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+save();
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+function fmtMins(m){m=Math.round(m);if(m<60)return m+' min';const h=Math.floor(m/60),r=m%60;return r?h+'h '+r+'m':h+'h';}
+function copyText(text,msgEl){
+  const done=()=>{msgEl.textContent='Copied — paste it anywhere.';};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done).catch(()=>{msgEl.textContent=text;});}
+  else{msgEl.textContent=text;}
+}
+
+/* ---------- intro + coach ---------- */
+const intro=$('intro');
+const introMs=state.seenIntro?900:3600;
+const fill=$('introFill');fill.style.transition='width '+introMs+'ms linear';
+requestAnimationFrame(()=>{fill.style.width='100%';});
+let introDone=false;
+function endIntro(){
+  if(introDone)return;introDone=true;
+  intro.classList.add('gone');
+  if(!state.seenIntro){state.seenIntro=true;save();}
+  if(!state.onboarded)setTimeout(openCoach,450);
+}
+intro.addEventListener('click',endIntro);
+intro.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')endIntro();});
+setTimeout(endIntro,introMs+150);
+const COACH=[
+ {t:'Pick a design in 10 seconds',b:'Answer the two finder questions at the top and MehndiKit recommends a coverage style — fingertips, palm mandala, Arabic trail or full bridal.'},
+ {t:'Know your cones before you buy',b:'The calculator turns people + coverage into cones, cost, artist time and a homemade-paste shopping list, spare cones included.'},
+ {t:'Time it so colour peaks on the day',b:'Henna is darkest 24–48 hours after application. Enter your event date and follow the mix, apply, remove and peak-colour steps.'}
+];
+let coachI=0;
+function openCoach(){coachI=0;renderCoach();$('coach').classList.add('open');}
+function renderCoach(){
+  $('coachStep').textContent='Step '+(coachI+1)+' of 3';
+  $('coachTitle').textContent=COACH[coachI].t;
+  $('coachBody').textContent=COACH[coachI].b;
+  $('coachNext').textContent=coachI===2?'Start planning':'Next';
+}
+function closeCoach(){$('coach').classList.remove('open');state.onboarded=true;save();}
+$('coachNext').addEventListener('click',()=>{if(coachI<2){coachI++;renderCoach();}else closeCoach();});
+$('coachSkip').addEventListener('click',closeCoach);
+
+/* ---------- calculator ---------- */
+const COVERAGE={
+ fingertips:{label:'Fingertips & dots',cones:0.5,mins:15,hint:'Half a cone per person, about 15 minutes. Sweet for kids and minimal looks.',note:'Fingertips and small dots only — in and out in 15 minutes.',zones:{tips:'lit',fingers:'lit-soft'}},
+ palm:{label:'Palm mandala + wrist',cones:1,mins:30,hint:'One cone per person, about 30 minutes. The classic wedding-guest look.',note:'Both sides of both hands, finishing at the wrist.',zones:{mandala:'lit',palm:'lit',wrist:'lit',fingers:'lit-soft'}},
+ arabic:{label:'Arabic trail',cones:1,mins:25,hint:'One cone per person, about 25 minutes. Bold vine, lots of bare skin showing.',note:'A flowing vine from one fingertip across the hand to the wrist.',zones:{fingers:'lit',wrist:'lit',palm:'lit-soft'}},
+ bridal:{label:'Full bridal to the elbow',cones:3,mins:120,hint:'Three cones per person, about 2 hours. Dense work, both sides, to the elbow.',note:'Dense designs on both sides, fingers to elbow. Book a long, comfy sitting.',zones:{tips:'lit',fingers:'lit',mandala:'lit',palm:'lit',wrist:'lit',forearm:'lit'}}
+};
+let lastPlan='';
+function calc(){
+  const people=+$('people').value, artists=+$('artists').value;
+  const cov=COVERAGE[$('coverage').value], feet=$('feet').checked;
+  const price=Math.max(0,+$('conePrice').value||0);
+  $('peopleOut').textContent=people;$('artistsOut').textContent=artists;
+  $('coverageHint').textContent=cov.hint;
+  const cones=Math.ceil(people*(cov.cones+(feet?1:0))*1.2);
+  const cost=cones*price;
+  const totalMins=people*(cov.mins+(feet?30:0));
+  const perArtist=totalMins/artists;
+  $('conesOut').textContent=cones;
+  $('costOut').textContent=inr(cost);
+  $('timeOut').textContent=fmtMins(perArtist);
+  const powder=cones*20, lemonMl=cones*6, lemons=Math.ceil(lemonMl/30);
+  const sugar=+(cones*0.4).toFixed(1), oil=cones*2, tea=cones*48;
+  $('pasteBody').innerHTML=
+    '<tr><td>Henna powder (body-art quality, triple-sifted)</td><td>'+powder+' g</td></tr>'+
+    '<tr><td>Lemon juice</td><td>'+lemonMl+' ml (about '+lemons+(lemons===1?' lemon':' lemons')+')</td></tr>'+
+    '<tr><td>Sugar (helps paste stick and stay moist)</td><td>'+sugar+' tsp</td></tr>'+
+    '<tr><td>Eucalyptus or cajeput oil</td><td>'+oil+' ml</td></tr>'+
+    '<tr><td>Strong tea or water, added slowly</td><td>about '+tea+' ml</td></tr>';
+  const v=$('calcVerdict');
+  if(perArtist>240){
+    v.className='verdict warn';
+    v.innerHTML='<b>That is a long sitting.</b> At '+fmtMins(perArtist)+' per artist, add another artist or start earlier — tired hands make shaky lines, and guests get restless.';
+  }else{
+    v.className='verdict';
+    v.innerHTML='<b>That works.</b> '+cones+' cones (spare included) cover '+people+(people===1?' person':' people')+' in about '+fmtMins(perArtist)+' per artist. Mix paste the day before so it can rest and release dye.';
+  }
+  document.querySelectorAll('#zoneSvg .zone').forEach(z=>z.classList.remove('lit','lit-soft'));
+  Object.keys(cov.zones).forEach(z=>{
+    const els=z==='fingers'||z==='tips'?document.querySelectorAll('#zone-'+z+' .zone'):[$('zone-'+z)];
+    els.forEach(el=>{if(el)el.classList.add(cov.zones[z]);});
+  });
+  $('zoneCaption').textContent=cov.label+(feet?' + feet':'');
+  $('zoneNote').textContent=cov.note+(feet?' Feet designs included in the cone count.':'');
+  lastPlan='MehndiKit plan: '+people+' people, '+cov.label+(feet?' + feet':'')+'. Cones: '+cones+' (20% spare included), cost '+inr(cost)+' at '+inr(price)+'/cone. Time: '+fmtMins(perArtist)+' per artist ('+artists+' artists). Homemade paste: '+powder+' g henna powder, '+lemonMl+' ml lemon juice, '+sugar+' tsp sugar, '+oil+' ml eucalyptus oil, about '+tea+' ml strong tea.';
+  return{cones,cost,perArtist,powder,lemonMl,lemons,sugar,oil,tea};
+}
+['people','artists','coverage','feet','conePrice'].forEach(id=>{
+  $(id).addEventListener('input',calc);$(id).addEventListener('change',calc);
+});
+$('copyPlan').addEventListener('click',()=>copyText(lastPlan,$('copyMsg')));
+
+/* ---------- finder ---------- */
+function chipGroup(id){
+  const box=$(id);
+  box.addEventListener('click',e=>{
+    const b=e.target.closest('.chip');if(!b)return;
+    box.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));
+    b.classList.add('on');
+  });
+  return()=>box.querySelector('.chip.on').dataset.v;
+}
+const getOcc=chipGroup('occChips'), getTime=chipGroup('timeChips');
+$('finderBtn').addEventListener('click',()=>{
+  const occ=getOcc(), mins=+getTime();
+  let key,why;
+  if(occ==='bride'){key='bridal';why='Full bridal to the elbow is the once-in-a-lifetime look — dense, both sides, with room for names and dates hidden in the design.';}
+  else if(occ==='minimal'||mins===15){key='fingertips';why='Fingertips and dots give you the festive feel without the long sitting — and they photograph beautifully with bangles.';}
+  else if(mins>=60){key='arabic';why='With an hour, an Arabic trail looks stunning: bold vine, generous bare skin, and it grows out gracefully.';}
+  else{key='palm';why='A palm mandala with a wrist band is the classic guest look — balanced, traditional and done in about half an hour.';}
+  $('coverage').value=key;calc();
+  const out=$('finderOut');
+  out.innerHTML='<b>Our pick: '+COVERAGE[key].label+'.</b> '+why+' The calculator below is already set to it — adjust the people count and you have your cone count.';
+  out.classList.add('show');
+});
+
+/* ---------- motifs ---------- */
+const ART={
+ paisley:'<path d="M50 12c20 14 26 34 14 52C54 79 34 84 24 72 12 58 22 34 42 30c-8 8-8 20 1 25"/><circle cx="46" cy="62" r="4"/>',
+ mandala:'<circle cx="50" cy="50" r="38"/><circle cx="50" cy="50" r="26"/><circle cx="50" cy="50" r="13"/><path d="M50 12v10M50 78v10M12 50h10M78 50h10M23 23l7 7M70 70l7 7M77 23l-7 7M30 70l-7 7"/>',
+ flower:'<circle cx="50" cy="50" r="9"/><path d="M50 16c8 10 8 18 0 25-8-7-8-15 0-25zM50 84c-8-10-8-18 0-25 8 7 8 15 0 25zM16 50c10-8 18-8 25 0-7 8-15 8-25 0zM84 50c-10 8-18 8-25 0 7-8 15-8 25 0z"/>',
+ vine:'<path d="M18 84C34 60 30 44 50 34c16-8 30-2 30 10 0 10-12 14-18 7"/><circle cx="26" cy="72" r="4"/><circle cx="70" cy="24" r="4"/><path d="M38 52c-8-2-12-10-10-18 8 2 12 10 10 18z"/>',
+ lattice:'<path d="M22 22h56v56H22zM22 41h56M22 60h56M41 22v56M60 22v56"/><circle cx="50" cy="50" r="5"/>',
+ bird:'<path d="M30 78c22-4 38-20 42-44-14 2-24 10-30 22C36 50 28 44 20 44c4 12 4 24 10 34z"/><circle cx="66" cy="38" r="3"/><path d="M30 78c-6 4-12 5-18 4"/>',
+ pot:'<path d="M38 30h24M42 30c0 10-12 14-12 28 0 16 12 24 20 24s20-8 20-24c0-14-12-18-12-28"/><path d="M50 30c0-8 4-14 12-16-1 8-5 13-12 16zM50 30c0-8-4-14-12-16 1 8 5 13 12 16z"/>',
+ figure:'<circle cx="50" cy="24" r="10"/><path d="M50 34v22M34 46h32M50 56L36 84M50 56l14 28"/><path d="M28 84h44"/>',
+ elephant:'<path d="M26 66c0-18 12-30 30-30 14 0 24 9 24 22 0 10-6 16-14 18l2 10H56l-2-10H38l-2 10H26z"/><circle cx="68" cy="48" r="3"/>',
+ ring:'<circle cx="50" cy="58" r="26"/><path d="M38 36l12-16 12 16M38 36h24"/>',
+ check:'<path d="M20 30c10-8 20 8 30 0s20 8 30 0M20 50c10-8 20 8 30 0s20 8 30 0M20 70c10-8 20 8 30 0s20 8 30 0"/>',
+ moon:'<path d="M66 16a36 36 0 1 0 18 52A42 42 0 0 1 66 16z"/><circle cx="72" cy="30" r="4"/>'
+};
+const MOTIFS=[
+ {n:'Paisley (Ambi)',s:'Traditional',d:'Easy',m:10,a:'paisley',p:'The mango-shaped ambi stands for fertility and good luck. It fills palms and borders beautifully and forgives wobbly lines.'},
+ {n:'Palm Mandala',s:'Traditional',d:'Easy',m:15,a:'mandala',p:'A round medallion in the centre of the palm, ringed with petals. The most-loved guest design in India.'},
+ {n:'Lotus Bloom',s:'Traditional',d:'Medium',m:15,a:'flower',p:'Purity and new beginnings. Lovely as a single back-of-hand bloom with fingertip dots.'},
+ {n:'Peacock',s:'Bridal',d:'Hard',m:35,a:'bird',p:'Grace, beauty and pride. A bridal favourite — the feather eye makes a perfect centrepiece for the back of the hand.'},
+ {n:'Dulhan Figure',s:'Bridal',d:'Hard',m:45,a:'figure',p:'A tiny bride (often paired with a groom) hidden in the design. Guests love hunting for the couple.'},
+ {n:'Doli & Baraat',s:'Bridal',d:'Hard',m:50,a:'ring',p:'The wedding procession in miniature — palanquin, drums and dancing figures along the forearm.'},
+ {n:'Kalash',s:'Traditional',d:'Medium',m:20,a:'pot',p:'The sacred pot of abundance, topped with mango leaves and a coconut. A blessing motif for the palm.'},
+ {n:'Arabic Trail',s:'Arabic',d:'Easy',m:20,a:'vine',p:'One bold vine flowing diagonally from fingertip to wrist, with shaded leaves and lots of bare skin.'},
+ {n:'Arabic Bracelet',s:'Arabic',d:'Easy',m:12,a:'ring',p:'A jewellery-like band around the wrist with a finger chain line. Elegant, quick, and very Eid-and-party friendly.'},
+ {n:'Jaali Lattice',s:'Bridal',d:'Medium',m:25,a:'lattice',p:'Fine net-work filling that makes bridal designs look rich and dense. Patience required, payoff guaranteed.'},
+ {n:'Elephant',s:'Traditional',d:'Medium',m:25,a:'elephant',p:'Strength, royalty and good fortune. Charming on the forearm or as a pair facing each other.'},
+ {n:'Crescent & Stars',s:'Modern',d:'Easy',m:10,a:'moon',p:'Minimal celestial dots and a crescent — the modern, Instagram-era take on festive mehndi.'}
+];
+let motifFilter='all';
+function renderMotifs(){
+  const list=MOTIFS.filter(m=>motifFilter==='all'||(motifFilter==='saved'?state.saved.includes(m.n):m.s===motifFilter));
+  $('motifRail').innerHTML=list.length?list.map(m=>{
+    const saved=state.saved.includes(m.n);
+    return '<article class="card motif"><div class="art"><svg viewBox="0 0 100 100" aria-hidden="true">'+ART[m.a]+'</svg></div>'+
+      '<p class="meta">'+m.s+' · '+m.d+' · about '+m.m+' min</p><h3>'+m.n+'</h3><p>'+m.p+'</p>'+
+      '<button type="button" class="save-btn'+(saved?' on':'')+'" data-save="'+esc(m.n)+'">'+(saved?'Saved':'Save design')+'</button></article>';
+  }).join(''):'<p class="helper" style="padding:18px 4px">Nothing saved yet — tap “Save design” on any motif and it will wait for you here.</p>';
+}
+$('motifFilters').addEventListener('click',e=>{
+  const b=e.target.closest('.chip');if(!b)return;
+  $('motifFilters').querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));
+  b.classList.add('on');motifFilter=b.dataset.f;renderMotifs();
+});
+$('motifRail').addEventListener('click',e=>{
+  const b=e.target.closest('[data-save]');if(!b)return;
+  const n=b.dataset.save, i=state.saved.indexOf(n);
+  if(i>=0)state.saved.splice(i,1);else state.saved.push(n);
+  save();renderMotifs();
+});
+
+/* ---------- stain timeline ---------- */
+function fmtDate(d){return d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});}
+function addDays(base,n){const d=new Date(base);d.setDate(d.getDate()+n);return d;}
+function renderTimeline(){
+  const val=$('eventDate').value;if(!val)return;
+  const ev=new Date(val+'T12:00:00');
+  const steps=[
+    {t:'Mix & rest the paste',d:addDays(ev,-3),p:'Mix in the evening and let it rest 12–24 hours. Dye release is what makes the stain dark.'},
+    {t:'Apply the design',d:addDays(ev,-2),p:'Two days before the event. Sit somewhere comfy, hands warm, phone on speaker.'},
+    {t:'Remove & seal',d:addDays(ev,-2),p:'After 6–8 hours, scrape — never wash — and dab on oil. No water for 12 hours.'},
+    {t:'Darkest colour',d:ev,p:'Event day. The stain has deepened for 48 hours and is at its richest maroon.'}
+  ];
+  $('tlSteps').innerHTML=steps.map((s,i)=>
+    '<div class="step"><div class="dot">'+(i+1)+'</div><b>'+s.t+'</b><span class="when">'+fmtDate(s.d)+'</span><p>'+s.p+'</p></div>'
+  ).join('');
+}
+(function initDate(){
+  const d=addDays(new Date(),3);
+  const iso=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  $('eventDate').value=iso;
+})();
+$('eventDate').addEventListener('change',renderTimeline);
+$('eventDate').addEventListener('input',renderTimeline);
+
+/* ---------- aftercare ---------- */
+function renderCare(){
+  $('careList').innerHTML=CARE.map((c,i)=>
+    '<label class="check'+(state.care[i]?' done':'')+'"><input type="checkbox" data-i="'+i+'"'+(state.care[i]?' checked':'')+'><span>'+c+'</span></label>'
+  ).join('');
+  const done=state.care.filter(Boolean).length, pct=Math.round(done/CARE.length*100);
+  $('careBar').style.width=pct+'%';$('carePct').textContent=pct+'%';
+  $('careNote').textContent=pct===100?'All done — now just watch it deepen.':pct>=50?'Halfway there. Keep water away a little longer.':'Start with keeping the paste on.';
+}
+$('careList').addEventListener('change',e=>{
+  const i=+e.target.dataset.i;if(isNaN(i))return;
+  state.care[i]=e.target.checked;save();renderCare();
+});
+$('resetCare').addEventListener('click',()=>{state.care=CARE.map(()=>false);save();renderCare();});
+
+/* ---------- log ---------- */
+function renderLog(){
+  $('logList').innerHTML=state.log.length?state.log.map((l,i)=>
+    '<div class="log-row"><div class="grow"><b>'+esc(l.name)+'</b><small>Stain darkness '+l.rating+' of 5</small></div>'+
+    '<span class="pill">'+l.rating+' / 5</span><button type="button" class="del" data-del="'+i+'" aria-label="Delete log entry">×</button></div>'
+  ).join(''):'<p class="helper" style="padding:12px 0">No designs logged yet. Your first entry takes ten seconds.</p>';
+  $('logCount').textContent=state.log.length;
+  if(state.log.length){
+    const avg=state.log.reduce((a,l)=>a+l.rating,0)/state.log.length;
+    $('logAvg').textContent=avg.toFixed(1);
+    $('logBest').textContent=Math.max.apply(null,state.log.map(l=>l.rating))+' / 5';
+  }else{$('logAvg').textContent='–';$('logBest').textContent='–';}
+}
+$('addLog').addEventListener('click',()=>{
+  const name=$('logName').value.trim();
+  if(!name){$('logMsg').textContent='Give the design a name first — future you will thank present you.';return;}
+  $('logMsg').textContent='';
+  state.log.unshift({name:name,rating:+$('logRating').value});
+  state.samples=false;$('logName').value='';save();renderLog();
+});
+$('logList').addEventListener('click',e=>{
+  const b=e.target.closest('[data-del]');if(!b)return;
+  state.log.splice(+b.dataset.del,1);save();renderLog();
+});
+$('copyLog').addEventListener('click',()=>{
+  if(!state.log.length){$('copyLogMsg').textContent='Log a design first.';return;}
+  copyText('My MehndiKit log: '+state.log.map(l=>l.name+' ('+l.rating+'/5)').join('; ')+'.',$('copyLogMsg'));
+});
+
+/* ---------- quiz ---------- */
+const QUIZ=[
+ {q:'When is henna stain at its darkest?',o:['Immediately after removal','24–48 hours after application','One week later','Only in sunlight'],a:1,w:'Fresh stain looks orange, then oxidises and deepens over one to two days. That is why brides apply two days early.'},
+ {q:'A cone promises jet-black colour in 10 minutes. It most likely contains…',o:['Extra-strong natural henna','PPD, a risky chemical dye','Coffee powder','Turmeric'],a:1,w:'Natural henna is never jet black and never instant. “Black henna” often contains PPD, which can cause serious skin reactions and lifelong allergy.'},
+ {q:'Why rest mixed paste for 12–24 hours before applying?',o:['To let it cool down','Dye release — the lawsone needs time to free itself','To thicken it for cones','No reason, it is a myth'],a:1,w:'The dye molecule, lawsone, releases slowly in the acidic mix. A rested paste stains far darker.'},
+ {q:'Best way to remove dried paste?',o:['Wash with soap and water','Scrape it off dry, then oil the skin','Soak in hot water','Scrub with a towel'],a:1,w:'Water stops the stain developing. Scrape dry, rub in oil, and keep water away for about 12 hours.'},
+ {q:'What does the lemon-sugar dab do?',o:['Bleaches the design','Keeps paste moist and stuck to skin longer','Makes it smell nice','Sets the colour instantly'],a:1,w:'Sugar makes paste cling and stay damp, so dye keeps transferring into the skin for longer.'},
+ {q:'Where does henna stain darkest?',o:['Fingertips and palms','Forearms','Back of the hand','Wherever skin is thinnest'],a:0,w:'Palms and fingertips have the thickest skin layers, so they take up the most dye and go deepest maroon.'}
+];
+let qi=0,qScore=0,qAnswered=false;
+function renderQuiz(){
+  qAnswered=false;
+  $('quizStep').textContent='Question '+(qi+1)+' of '+QUIZ.length;
+  $('quizScore').textContent=qScore;$('quizBest').textContent=state.best;
+  $('quizQ').textContent=QUIZ[qi].q;$('quizWhy').textContent='';
+  $('quizNext').style.display='none';$('quizRestart').style.display='none';
+  $('quizOpts').innerHTML=QUIZ[qi].o.map((o,i)=>'<button type="button" class="opt" data-i="'+i+'">'+o+'</button>').join('');
+}
+$('quizOpts').addEventListener('click',e=>{
+  const b=e.target.closest('.opt');if(!b||qAnswered)return;
+  qAnswered=true;const pick=+b.dataset.i, right=QUIZ[qi].a;
+  document.querySelectorAll('#quizOpts .opt').forEach((el,i)=>{
+    if(i===right)el.classList.add('right');else if(i===pick)el.classList.add('wrong');
+  });
+  if(pick===right)qScore++;
+  $('quizScore').textContent=qScore;
+  $('quizWhy').textContent=(pick===right?'Correct. ':'Not quite. ')+QUIZ[qi].w;
+  if(qi<QUIZ.length-1){$('quizNext').style.display='';}
+  else{
+    if(qScore>state.best){state.best=qScore;save();}
+    $('quizBest').textContent=state.best;
+    $('quizWhy').textContent+=' Final score: '+qScore+' of '+QUIZ.length+(qScore===QUIZ.length?' — henna-wise indeed.':'.');
+    $('quizRestart').style.display='';
+  }
+});
+$('quizNext').addEventListener('click',()=>{qi++;renderQuiz();});
+$('quizRestart').addEventListener('click',()=>{qi=0;qScore=0;renderQuiz();});
+
+/* ---------- guides ---------- */
+const GUIDES=[
+ {t:'The black-henna warning',b:'Natural henna stains orange-brown to deep maroon, never jet black, and never in ten minutes. Cones promising instant black often contain PPD, a chemical that can blister skin and cause a lifelong allergy to hair dye. If it smells strongly chemical or the seller will not name ingredients, walk away.'},
+ {t:'Patch test, always',b:'Even natural ingredients can irritate. Dab a little paste on the inner elbow 24 hours before a big application, especially for children, pregnancy, or sensitive skin. Redness or itching means skip it.'},
+ {t:'Mixing paste that actually stains',b:'Use body-art quality, triple-sifted henna powder. Mix with lemon juice and sugar, rest 12–24 hours until the surface darkens, then stir in eucalyptus or cajeput oil and thin with strong tea to a yoghurt consistency. It should fall off a spoon in a slow ribbon.'},
+ {t:'Keeping hands warm',b:'Warmth deepens stain. Sit in a warm room, hold hands over gentle clove smoke, or wrap dried paste loosely. Cold hands in an air-conditioned hall are the quiet enemy of dark colour.'},
+ {t:'Storing cones',b:'Fresh paste keeps about a week in the fridge and up to six months frozen. Freeze spare cones the day you roll them; thaw at room temperature before use. Old, grey paste stains weakly — when in doubt, mix fresh.'},
+ {t:'Making it last through the celebrations',b:'Moisturise daily with a plain oil or balm, wear gloves for washing up, and avoid exfoliating scrubs on the design. A good stain fades gracefully over one to three weeks, palms last.'}
+];
+$('guideList').innerHTML=GUIDES.map(g=>'<details class="guide"><summary>'+g.t+'</summary><div class="body">'+g.b+'</div></details>').join('');
+
+/* ---------- erase ---------- */
+let eraseArmed=false;
+$('eraseAll').addEventListener('click',()=>{
+  if(!eraseArmed){eraseArmed=true;$('eraseAll').textContent='Tap again to erase everything';$('eraseMsg').textContent='This clears saved motifs, ticks, log and quiz best.';return;}
+  state.saved=[];state.care=CARE.map(()=>false);state.log=[];state.best=0;state.samples=false;
+  eraseArmed=false;$('eraseAll').textContent='Erase everything';$('eraseMsg').textContent='All cleared. Fresh start.';
+  save();renderMotifs();renderCare();renderLog();qi=0;qScore=0;renderQuiz();
+});
+
+/* ---------- reveal + boot ---------- */
+if('IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in');}),{threshold:.08});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+}else{document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'));}
+calc();renderMotifs();renderTimeline();renderCare();renderLog();renderQuiz();
+</script>
+</body>
+</html>
